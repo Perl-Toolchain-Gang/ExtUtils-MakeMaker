@@ -3658,14 +3658,12 @@ Records C<$(EXTRALIBS)> in F<extralibs.ld> and F<$(PERL_SRC)/ext.libs>.
 
 sub static_lib_closures {
     my ($self, $todir) = @_;
-    my @m = sprintf <<'MAKE_FRAG', $todir;
-	$(NOECHO) $(ECHO) "$(EXTRALIBS)" > %s$(DFSEP)extralibs.ld
-MAKE_FRAG
+    my $extralibs = $self->quote_literal( $self->{EXTRALIBS} || '' );
+    my @m = sprintf '$(NOECHO) $(ECHO) %s > %s$(DFSEP)extralibs.ld', $extralibs, $todir;
     # Old mechanism - still available:
-    push @m, <<'MAKE_FRAG' if $self->{PERL_SRC} && $self->{EXTRALIBS};
-	$(NOECHO) $(ECHO) "$(EXTRALIBS)" >> $(PERL_SRC)$(DFSEP)ext.libs
-MAKE_FRAG
-    @m;
+    push @m, sprintf '$(NOECHO) $(ECHO) %s >> $(PERL_SRC)$(DFSEP)ext.libs', $extralibs
+        if $self->{PERL_SRC} and $self->{EXTRALIBS};
+    return map "\t$_\n", @m;
 }
 
 =item static_lib_fixtures
