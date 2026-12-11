@@ -12,8 +12,6 @@ use Test::More
     ? ( skip_all => "cross-compiling and make not available" )
     : ( tests => 9 );
 
-our $TODO;
-
 run();
 exit;
 
@@ -26,13 +24,10 @@ sub run {
 
     my $unix_libs = '-L"/opt/my libs/lib" -lfoo';
     my $written = files_written_for( $mm, $unix_libs );
-    {
-        local $TODO = 'the shell strips the quotes from "$(EXTRALIBS)"';
-        is $written->{"auto/extralibs.ld"}, "$unix_libs\n",
-            "extralibs.ld keeps the quotes around a -L path with spaces";
-        is $written->{"perl_src/ext.libs"}, "$unix_libs\n",
-            "ext.libs keeps the quotes around a -L path with spaces";
-    }
+    is $written->{"auto/extralibs.ld"}, "$unix_libs\n",
+        "extralibs.ld keeps the quotes around a -L path with spaces";
+    is $written->{"perl_src/ext.libs"}, "$unix_libs\n",
+        "ext.libs keeps the quotes around a -L path with spaces";
 
     SKIP: {
         skip "EXTRALIBS only has backslashes on Windows", 3
@@ -42,7 +37,6 @@ sub run {
             '"C:\Program Files (x86)\Windows Kits\10\lib\um\x64\userenv.lib"',
             '"C:\Program Files (x86)\Windows Kits\10\lib\um\x64\winhttp.lib"';
         my $written = files_written_for( $mm, $win32_libs );
-        local $TODO = 'the shell strips the quotes from "$(EXTRALIBS)"';
         is $written->{"auto/extralibs.ld"}, "$win32_libs\n",
             "extralibs.ld keeps the quotes around Windows paths with spaces";
         is $written->{"perl_src/ext.libs"}, "$win32_libs\n",
