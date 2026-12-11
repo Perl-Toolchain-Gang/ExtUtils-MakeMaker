@@ -81,6 +81,7 @@ t/cp.t
 t/dir_target.t
 t/echo.t
 t/eu_command.t
+t/extralibs.t
 t/FIRST_MAKEFILE.t
 t/fix_libs.t
 t/fixin.t
