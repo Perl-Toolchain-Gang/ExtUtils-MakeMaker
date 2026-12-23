@@ -56,6 +56,22 @@ my @DATA = (
     ],
     [
         [
+            DISTNAME   => 'Security-Contact',
+            DISTVNAME  => 'Security-Contact-1.23.tar.gz',
+            VERSION    => '1.23',
+            META_MERGE => {
+                'meta-spec' => { version => 2 },
+                resources   => {
+                    x_security_contact => 'mailto:security@example.com',
+                },
+            },
+        ],
+        qr/^$/,
+        "v2 custom resource key",
+        qr/(?=.*["']x_security_contact["']\s*:)(?=.*\bSecurity_contact:)(?!.*X_security_contact)/s,
+    ],
+    [
+        [
             DISTNAME   => 'CPAN-Testers-ParseReport',
             DISTVNAME  => 'CPAN-Testers-ParseReport-2.34.tar.gz',
             VERSION    => '2.34',

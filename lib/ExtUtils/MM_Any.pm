@@ -1211,12 +1211,18 @@ sub _fix_metadata_before_conversion {
         # first try to remove all non-alphabetic chars
         ( my $new_key = $key ) =~ s/[^_a-zA-Z]//g;
 
+        # an x_ key is a valid v2 custom key, and CPAN::Meta turns it
+        # into a CamelCase key itself when it writes 1.4 metadata
+        my $is_v2_custom = $new_key =~ /^x_/i;
+        next if $is_v2_custom and $new_key eq $key;
+
         # if that doesn't work, uppercase first one
-        $new_key = ucfirst $new_key if !$validator14->custom_1( $new_key );
+        $new_key = ucfirst $new_key
+          if !$is_v2_custom and !$validator14->custom_1( $new_key );
 
         # copy to new key if that worked
         $metadata->{resources}{$new_key} = $metadata->{resources}{$key}
-          if $validator14->custom_1( $new_key );
+          if $is_v2_custom or $validator14->custom_1( $new_key );
 
         # and delete old one in any case
         delete $metadata->{resources}{$key};
