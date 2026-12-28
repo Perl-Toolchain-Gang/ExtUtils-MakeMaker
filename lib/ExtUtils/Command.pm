@@ -249,7 +249,7 @@ sub cp {
         # created time which make does not look at.
         utime(time, time, $dst) if $Is_Win32;
     }
-    return $nok;
+    return !$nok;
 }
 
 =item chmod
