@@ -21,7 +21,7 @@ BEGIN {
     File::Path::rmtree( 'ecmddir' ) if -e 'ecmddir';
 }
 
-use Test::More tests => 40;
+use Test::More tests => 42;
 use File::Spec;
 
 BEGIN {
@@ -199,10 +199,14 @@ BEGIN {
     # copy a file to a nested subdirectory
     unshift @ARGV, $Testfile;
     @orig_argv = @ARGV;
-    cp();
+    ok( cp(), 'cp returns true when all copies succeeded' );
     is_deeply( \@ARGV, \@orig_argv, 'cp preserves @ARGV' );
 
     ok( -e File::Spec->join( 'ecmddir', 'temp2', $Testfile ), 'copied okay' );
+
+    # cp returns false when a copy fails
+    @ARGV = ( 'no_such_file.foo', 'ecmddir' );
+    ok( !cp(), 'cp returns false when a copy fails' );
 
     # cp should croak if destination isn't directory (not a great warning)
     @ARGV = ( $Testfile ) x 3;
