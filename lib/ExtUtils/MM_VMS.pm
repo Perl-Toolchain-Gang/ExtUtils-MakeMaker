@@ -16,7 +16,7 @@ BEGIN {
 
 use File::Basename;
 
-our $VERSION = '7.79_01';
+our $VERSION = '7.79_02';
 $VERSION =~ tr/_//d;
 
 require ExtUtils::MM_Any;

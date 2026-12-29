@@ -4,7 +4,7 @@ use strict;
 use warnings;
 use ExtUtils::MakeMaker::Config;
 
-our $VERSION = '7.79_01';
+our $VERSION = '7.79_02';
 $VERSION =~ tr/_//d;
 
 require ExtUtils::Liblist;

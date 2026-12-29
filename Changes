@@ -1,3 +1,18 @@
+7.79_02 Tue 29 Dec 13:31:29 GMT 2026
+
+    Win32 fixes:
+    - Fix ALL_STATIC Win32 build failures with MSVC (missing quotes in extralibs.ld)
+
+    Core fixes:
+    - ExtUtils::Command::cp()'s return value now follows the documented behaviour
+
+    Test fixes:
+    - use a prototype in the C fixture
+    - make tests pass with spaces in $^X
+
+    Doc fixes:
+    - Add details why need to use base CCFLAGS
+
 7.79_01 Tue 18 Aug 22:03:20 BST 2026
 
     Win32 fixes:

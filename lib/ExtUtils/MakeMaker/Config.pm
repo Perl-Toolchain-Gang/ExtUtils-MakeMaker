@@ -3,7 +3,7 @@ package ExtUtils::MakeMaker::Config;
 use strict;
 use warnings;
 
-our $VERSION = '7.79_01';
+our $VERSION = '7.79_02';
 $VERSION =~ tr/_//d;
 
 use Config ();
