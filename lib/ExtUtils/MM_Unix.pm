@@ -1986,6 +1986,7 @@ sub init_tools {
     $self->{ECHO_N}     ||= 'echo -n';
     $self->{RM_F}       ||= "rm -f";
     $self->{RM_RF}      ||= "rm -rf";
+    $self->{MKPATH}     ||= "mkdir -p";
     $self->{TOUCH}      ||= "touch";
     $self->{TEST_F}     ||= "test -f";
     $self->{TEST_S}     ||= "test -s";
