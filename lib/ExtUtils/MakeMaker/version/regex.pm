@@ -11,7 +11,7 @@ use warnings;
 
 use vars qw($VERSION $CLASS $STRICT $LAX);
 
-$VERSION = '7.79_02';
+$VERSION = '7.79_03';
 $VERSION =~ tr/_//d;
 
 #--------------------------------------------------------------------------#

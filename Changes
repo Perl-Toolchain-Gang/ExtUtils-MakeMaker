@@ -1,3 +1,8 @@
+7.79_03 Tue 29 Dec 23:25:17 GMT 2026
+
+    Unix fixes:
+    - Use platform native mkdir -p on Unix
+
 7.79_02 Tue 29 Dec 13:31:29 GMT 2026
 
     Win32 fixes:
